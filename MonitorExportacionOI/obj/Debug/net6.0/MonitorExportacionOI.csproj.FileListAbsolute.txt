@@ -1,0 +1,14 @@
+C:\Users\Deplm-10\Desktop\Proyectos\Caiman\conector\Conector para caiman\MonitorExportacionOI\MonitorExportacionOI\MonitorExportacionOI\bin\Debug\net6.0\MonitorExportacionOI.exe
+C:\Users\Deplm-10\Desktop\Proyectos\Caiman\conector\Conector para caiman\MonitorExportacionOI\MonitorExportacionOI\MonitorExportacionOI\bin\Debug\net6.0\MonitorExportacionOI.deps.json
+C:\Users\Deplm-10\Desktop\Proyectos\Caiman\conector\Conector para caiman\MonitorExportacionOI\MonitorExportacionOI\MonitorExportacionOI\bin\Debug\net6.0\MonitorExportacionOI.runtimeconfig.json
+C:\Users\Deplm-10\Desktop\Proyectos\Caiman\conector\Conector para caiman\MonitorExportacionOI\MonitorExportacionOI\MonitorExportacionOI\bin\Debug\net6.0\MonitorExportacionOI.dll
+C:\Users\Deplm-10\Desktop\Proyectos\Caiman\conector\Conector para caiman\MonitorExportacionOI\MonitorExportacionOI\MonitorExportacionOI\bin\Debug\net6.0\MonitorExportacionOI.pdb
+C:\Users\Deplm-10\Desktop\Proyectos\Caiman\conector\Conector para caiman\MonitorExportacionOI\MonitorExportacionOI\MonitorExportacionOI\obj\Debug\net6.0\MonitorExportacionOI.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Deplm-10\Desktop\Proyectos\Caiman\conector\Conector para caiman\MonitorExportacionOI\MonitorExportacionOI\MonitorExportacionOI\obj\Debug\net6.0\MonitorExportacionOI.AssemblyInfoInputs.cache
+C:\Users\Deplm-10\Desktop\Proyectos\Caiman\conector\Conector para caiman\MonitorExportacionOI\MonitorExportacionOI\MonitorExportacionOI\obj\Debug\net6.0\MonitorExportacionOI.AssemblyInfo.cs
+C:\Users\Deplm-10\Desktop\Proyectos\Caiman\conector\Conector para caiman\MonitorExportacionOI\MonitorExportacionOI\MonitorExportacionOI\obj\Debug\net6.0\MonitorExportacionOI.csproj.CoreCompileInputs.cache
+C:\Users\Deplm-10\Desktop\Proyectos\Caiman\conector\Conector para caiman\MonitorExportacionOI\MonitorExportacionOI\MonitorExportacionOI\obj\Debug\net6.0\MonitorExportacionOI.dll
+C:\Users\Deplm-10\Desktop\Proyectos\Caiman\conector\Conector para caiman\MonitorExportacionOI\MonitorExportacionOI\MonitorExportacionOI\obj\Debug\net6.0\refint\MonitorExportacionOI.dll
+C:\Users\Deplm-10\Desktop\Proyectos\Caiman\conector\Conector para caiman\MonitorExportacionOI\MonitorExportacionOI\MonitorExportacionOI\obj\Debug\net6.0\MonitorExportacionOI.pdb
+C:\Users\Deplm-10\Desktop\Proyectos\Caiman\conector\Conector para caiman\MonitorExportacionOI\MonitorExportacionOI\MonitorExportacionOI\obj\Debug\net6.0\MonitorExportacionOI.genruntimeconfig.cache
+C:\Users\Deplm-10\Desktop\Proyectos\Caiman\conector\Conector para caiman\MonitorExportacionOI\MonitorExportacionOI\MonitorExportacionOI\obj\Debug\net6.0\ref\MonitorExportacionOI.dll
