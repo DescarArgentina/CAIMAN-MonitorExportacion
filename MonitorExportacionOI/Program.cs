@@ -36,6 +36,7 @@ class MonitorExportacion
         watcher.Renamed += OnChanged;
         watcher.EnableRaisingEvents = true;
 
+        ScanPendientes();
         Log("Esperando eventos...");
         Thread.Sleep(Timeout.Infinite);
     }
@@ -63,7 +64,7 @@ class MonitorExportacion
             }
 
             _fifo.Enqueue(full);
-            Log($"[Encolado] {e.ChangeType}: {name}");
+            Log($"[Queued] {e.ChangeType}: {name}");
 
             // Asegurar worker corriendo
             StartWorkerIfNeeded();
@@ -218,4 +219,46 @@ class MonitorExportacion
         }
         catch { /* evitar que un problema de log corte el flujo */ }
     }
+
+
+    private static void EncolarSiCorresponde(string fullPath)
+    {
+        var name = Path.GetFileName(fullPath) ?? string.Empty;
+        if (!name.StartsWith(NombreWorkflow, StringComparison.OrdinalIgnoreCase)) return;
+        if (!fullPath.EndsWith(".plmxml", StringComparison.OrdinalIgnoreCase)) return;
+
+        lock (_lockSet)
+        {
+            if (_enqueued.Contains(fullPath))
+            {
+                Log($"[Detectado DUP] (scan) {name} (ya en cola)");
+                return;
+            }
+            _enqueued.Add(fullPath);
+        }
+
+        _fifo.Enqueue(fullPath);
+        Log($"[Encolado] (scan) {name}");
+    }
+
+    // 2) Escaneo inicial de pendientes:
+    private static void ScanPendientes()
+    {
+        try
+        {
+            foreach (var f in Directory.EnumerateFiles(DirectorioMonitoreado, "*.plmxml", SearchOption.TopDirectoryOnly))
+            {
+                EncolarSiCorresponde(f);
+            }
+            // Si encontró algo, asegura worker
+            if (!_fifo.IsEmpty) StartWorkerIfNeeded();
+        }
+        catch (Exception ex)
+        {
+            Log($"[ERROR scan inicial] {ex.Message}");
+        }
+    }
+
+
+
 }
