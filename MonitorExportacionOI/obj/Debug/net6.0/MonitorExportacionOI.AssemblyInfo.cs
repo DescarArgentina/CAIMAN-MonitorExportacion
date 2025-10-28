@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("MonitorExportacionOI")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+e97f75c41dea023d1f90d7c801b84995c88706c3")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+3092fe758fd2bec20371730ca8312afdda5af708")]
 [assembly: System.Reflection.AssemblyProductAttribute("MonitorExportacionOI")]
 [assembly: System.Reflection.AssemblyTitleAttribute("MonitorExportacionOI")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

@@ -8,7 +8,12 @@ using System.Threading.Tasks;
 class MonitorExportacion
 {
     private static readonly string DirectorioMonitoreado = @"E:\tc_temp"; // \192.168.0.5\TC_TEMP montado local
-    private static readonly string NombreWorkflow = "ExportacionOI-ERP";
+    private static readonly string[] Prefijos = new[]
+{
+    "Orden de Ingeniería ERP",
+    "Orden de Mantenimiento ERP",
+    "ExportacionOI-ERP"
+};
     private static readonly string RutaScriptIntermedio = @"E:\splm\Conector\ScriptIntermedio\ScriptIntermedio.exe";
     private static readonly string CarpetaLogs = @"E:\splm\Conector\MonitorExportacion\logs";
     private static readonly string CarpetaDestino = @"E:\splm\Conector\XML_TODO";
@@ -45,14 +50,11 @@ class MonitorExportacion
     {
         try
         {
-            // Filtrado básico
-            var name = e.Name ?? string.Empty;
             var full = e.FullPath ?? string.Empty;
+            var name = e.Name ?? string.Empty;
 
-            if (!name.StartsWith(NombreWorkflow, StringComparison.OrdinalIgnoreCase)) return;
-            if (!full.EndsWith(".plmxml", StringComparison.OrdinalIgnoreCase)) return;
+            if (!EsArchivoObjetivo(full)) return;
 
-            // Encolar si no está encolado aún
             lock (_lockSet)
             {
                 if (_enqueued.Contains(full))
@@ -64,9 +66,7 @@ class MonitorExportacion
             }
 
             _fifo.Enqueue(full);
-            Log($"[Queued] {e.ChangeType}: {name}");
-
-            // Asegurar worker corriendo
+            Log($"[Encolado] {e.ChangeType}: {name}");
             StartWorkerIfNeeded();
         }
         catch (Exception ex)
@@ -74,6 +74,26 @@ class MonitorExportacion
             Log($"[ERROR] {ex.Message}");
         }
     }
+
+
+    private static bool EsArchivoObjetivo(string fullPath)
+    {
+        var name = Path.GetFileName(fullPath) ?? string.Empty;
+
+        // Extensión válida: .xml o .plmxml
+        bool extOk = fullPath.EndsWith(".xml", StringComparison.OrdinalIgnoreCase)
+                  || fullPath.EndsWith(".plmxml", StringComparison.OrdinalIgnoreCase);
+        if (!extOk) return false;
+
+        // Prefijo válido (case-insensitive)
+        foreach (var p in Prefijos)
+            if (name.StartsWith(p, StringComparison.OrdinalIgnoreCase))
+                return true;
+
+        return false;
+    }
+
+
 
     private static void StartWorkerIfNeeded()
     {
@@ -223,9 +243,9 @@ class MonitorExportacion
 
     private static void EncolarSiCorresponde(string fullPath)
     {
+        if (!EsArchivoObjetivo(fullPath)) return;
+
         var name = Path.GetFileName(fullPath) ?? string.Empty;
-        if (!name.StartsWith(NombreWorkflow, StringComparison.OrdinalIgnoreCase)) return;
-        if (!fullPath.EndsWith(".plmxml", StringComparison.OrdinalIgnoreCase)) return;
 
         lock (_lockSet)
         {
@@ -241,16 +261,19 @@ class MonitorExportacion
         Log($"[Encolado] (scan) {name}");
     }
 
+
     // 2) Escaneo inicial de pendientes:
     private static void ScanPendientes()
     {
         try
         {
-            foreach (var f in Directory.EnumerateFiles(DirectorioMonitoreado, "*.plmxml", SearchOption.TopDirectoryOnly))
-            {
+            // Busca .xml y .plmxml en la carpeta
+            foreach (var f in Directory.EnumerateFiles(DirectorioMonitoreado, "*.xml", SearchOption.TopDirectoryOnly))
                 EncolarSiCorresponde(f);
-            }
-            // Si encontró algo, asegura worker
+
+            foreach (var f in Directory.EnumerateFiles(DirectorioMonitoreado, "*.plmxml", SearchOption.TopDirectoryOnly))
+                EncolarSiCorresponde(f);
+
             if (!_fifo.IsEmpty) StartWorkerIfNeeded();
         }
         catch (Exception ex)
